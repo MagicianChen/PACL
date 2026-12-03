@@ -5,8 +5,8 @@ mkdir -p logs models
 
 STRUCT=(
   --model_type multibert
-  --data_dir ./data
-  --pretrained_data_dir ./data2
+  --data_dir ./data/finetune
+  --pretrained_data_dir ./data/pretrain
   --multi_intent 1
   --intent_seq 0
   --tag_intent 1
