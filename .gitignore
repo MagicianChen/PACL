@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+logs/
+models/
+bert-base-uncased/
+data/**/cached*
+data2/**/cached*

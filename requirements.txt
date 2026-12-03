@@ -1,0 +1,6 @@
+torch
+transformers==3.0.2
+seqeval==0.0.18
+pytorch-crf==0.7.2
+numpy
+tqdm
