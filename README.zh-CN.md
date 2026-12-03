@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-这是论文 [A Two-Stage Prediction-Aware Contrastive Learning Framework for Multi-Intent NLU](https://aclanthology.org/2024.lrec-main.157/)（Chen, Yao, Wong, and Chao，LREC-COLING 2024）的代码。[[arXiv]](https://arxiv.org/abs/2405.02925)
+代码：[A Two-Stage Prediction-Aware Contrastive Learning Framework for Multi-Intent NLU](https://arxiv.org/abs/2405.02925)。
 
 多意图 NLU 要对一句话同时预测其中的全部意图，并为每个词预测槽位。常见对比学习把其他句子固定成正样本或负样本，因此用不上两句话之间“共享一部分意图、又各自带有不同意图”的信息。
 
@@ -13,19 +13,6 @@ PACL 分两个阶段利用这种共享意图。
 2. **预测感知对比微调。** 预训练后的模型再在原始句子上做意图检测和槽位填充。其他样本不再固定为正样本或负样本：锚点还没预测对的意图，会把含有该意图的样本拉近；锚点已经预测对的意图，会把只是重复该意图的样本推远。意图标签完全相同的样本始终为正样本，完全没有共同意图的样本始终为负样本。这一阶段用意图–槽位注意力把两个任务连在一起。
 
 ![PACL 总览。上半部分是词级预训练，下半部分是预测感知对比微调。实线是正样本，虚线是负样本。](figures/overview.png)
-
-## 结果
-
-测试集上的 Intent 准确率 / Slot F1 / Overall 准确率。
-
-| 数据 | 模型 | Intent | Slot F1 | Overall |
-|---|---|---:|---:|---:|
-| MixATIS | SLIM baseline | 78.9 | 86.1 | 45.9 |
-| MixATIS | PACL | 82.7 | 86.2 | 50.1 |
-| MixSNIPS | SLIM baseline | 95.8 | 96.3 | 83.4 |
-| MixSNIPS | PACL | 96.6 | 96.7 | 84.9 |
-
-SLIM baseline 是没有这两阶段对比训练的联合 BERT。PACL 一行对应本仓库里的微调 checkpoint。
 
 ## 数据
 
@@ -92,3 +79,14 @@ bash scripts/train_mixsnips.sh
     pages = "1778--1788"
 }
 ```
+
+## 结果
+
+测试集上的 Intent 准确率 / Slot F1 / Overall 准确率。
+
+| 数据 | 模型 | Intent | Slot F1 | Overall |
+|---|---|---:|---:|---:|
+| MixATIS | SLIM baseline | 78.9 | 86.1 | 45.9 |
+| MixATIS | PACL | 82.7 | 86.2 | 50.1 |
+| MixSNIPS | SLIM baseline | 95.8 | 96.3 | 83.4 |
+| MixSNIPS | PACL | 96.6 | 96.7 | 84.9 |

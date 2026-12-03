@@ -2,7 +2,7 @@
 
 [中文说明](README.zh-CN.md)
 
-Code for [A Two-Stage Prediction-Aware Contrastive Learning Framework for Multi-Intent NLU](https://aclanthology.org/2024.lrec-main.157/) (Chen, Yao, Wong, and Chao, LREC-COLING 2024). [[arXiv]](https://arxiv.org/abs/2405.02925)
+Code for [A Two-Stage Prediction-Aware Contrastive Learning Framework for Multi-Intent NLU](https://arxiv.org/abs/2405.02925).
 
 Multi-intent NLU takes one utterance and predicts every intent in it, together with a slot label for each token. Contrastive methods usually freeze each other utterance as either a positive or a negative. That misses intents that two utterances share: they can match on one intent and differ on another.
 
@@ -13,19 +13,6 @@ PACL uses that overlap in two stages.
 2. **Prediction-aware contrastive fine-tuning.** The pretrained model is then trained on the original utterances for intent detection and slot filling. Another sample is not a fixed positive or negative. If the anchor still misses an intent, samples that contain that intent are pulled closer. If the anchor already predicts an intent correctly, samples that only repeat that intent are pushed away. Samples with the same intent label stay positive, and samples with no intent in common stay negative. An intent–slot attention layer ties the two tasks together during this stage.
 
 ![Overview of PACL. The top row is word-level pre-training. The bottom row is prediction-aware contrastive fine-tuning: solid arrows are positive samples and dashed arrows are negative samples.](figures/overview.png)
-
-## Results
-
-Scores are Intent accuracy / Slot F1 / Overall accuracy on the test set.
-
-| Dataset | Model | Intent | Slot F1 | Overall |
-|---|---|---:|---:|---:|
-| MixATIS | SLIM baseline | 78.9 | 86.1 | 45.9 |
-| MixATIS | PACL | 82.7 | 86.2 | 50.1 |
-| MixSNIPS | SLIM baseline | 95.8 | 96.3 | 83.4 |
-| MixSNIPS | PACL | 96.6 | 96.7 | 84.9 |
-
-The SLIM baseline is the joint BERT model without the two-stage contrastive training. The PACL rows are the fine-tuned checkpoints in this repository.
 
 ## Data
 
@@ -92,3 +79,14 @@ Each script runs word-level pre-training, then prediction-aware fine-tuning. The
     pages = "1778--1788"
 }
 ```
+
+## Results
+
+Scores are Intent accuracy / Slot F1 / Overall accuracy on the test set.
+
+| Dataset | Model | Intent | Slot F1 | Overall |
+|---|---|---:|---:|---:|
+| MixATIS | SLIM baseline | 78.9 | 86.1 | 45.9 |
+| MixATIS | PACL | 82.7 | 86.2 | 50.1 |
+| MixSNIPS | SLIM baseline | 95.8 | 96.3 | 83.4 |
+| MixSNIPS | PACL | 96.6 | 96.7 | 84.9 |
