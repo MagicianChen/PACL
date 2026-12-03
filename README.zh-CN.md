@@ -32,8 +32,8 @@ SLIM baseline 是没有这两阶段对比训练的联合 BERT。PACL 一行对�
 预训练和微调的数据分开存放。
 
 ```
-data/pretrain/{mixatis,mixsnips}/{train,dev,test}    # 词级数据，第一阶段
-data/finetune/{mixatis,mixsnips}/{train,dev,test}    # 句子级数据，第二阶段和打分
+data/pretrain/{mixatis,mixsnips}/{train,dev,test}
+data/finetune/{mixatis,mixsnips}/{train,dev,test}
 ```
 
 微调会读取微调训练集里的 `slot_probs.json`。
@@ -75,19 +75,7 @@ bash scripts/train_mixatis.sh
 bash scripts/train_mixsnips.sh
 ```
 
-每个脚本先做词级预训练，再做预测感知微调。新 checkpoint 写到 `models/`，不会覆盖 `checkpoints/`。
-
-### MixATIS
-
-预训练：1 个 epoch，batch 32，学习率 5e-5，seed 12，slot loss 系数 2，温度 0.1，负样本 10。
-
-微调：10 个 epoch，batch 16，学习率 5e-5，seed 12，patience 0，slot loss : 对比损失 = 1 : 1.5，温度 0.05，正样本 7，负样本 5，阈值 0.5，`intent_slot_att=1`。
-
-### MixSNIPS
-
-预训练：3 个 epoch，batch 64，学习率 5e-5，seed 25，slot loss 系数 2，温度 0.1，负样本 10。
-
-微调：10 个 epoch，batch 16，学习率 3e-5，seed 25，patience 100，slot loss : 对比损失 = 2 : 1，温度 0.1，正样本 5，负样本 10，阈值 0.5，`intent_slot_att=1`。
+每个脚本先做词级预训练，再做预测感知微调。超参写在 `scripts/train_mixatis.sh` 和 `scripts/train_mixsnips.sh` 里。新 checkpoint 写到 `models/`，不会覆盖 `checkpoints/`。
 
 ## 引用
 

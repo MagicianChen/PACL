@@ -32,8 +32,8 @@ The SLIM baseline is the joint BERT model without the two-stage contrastive trai
 Pre-training and fine-tuning use different files.
 
 ```
-data/pretrain/{mixatis,mixsnips}/{train,dev,test}    # word-level, stage 1
-data/finetune/{mixatis,mixsnips}/{train,dev,test}    # utterance-level, stage 2 and scoring
+data/pretrain/{mixatis,mixsnips}/{train,dev,test}
+data/finetune/{mixatis,mixsnips}/{train,dev,test}
 ```
 
 Fine-tuning reads `slot_probs.json` from the fine-tuning train split.
@@ -75,19 +75,7 @@ bash scripts/train_mixatis.sh
 bash scripts/train_mixsnips.sh
 ```
 
-Each script runs word-level pre-training, then prediction-aware fine-tuning. New checkpoints go to `models/` and do not overwrite `checkpoints/`.
-
-### MixATIS
-
-Pre-training: 1 epoch, batch size 32, learning rate 5e-5, seed 12, slot-loss coefficient 2, temperature 0.1, 10 negatives.
-
-Fine-tuning: 10 epochs, batch size 16, learning rate 5e-5, seed 12, patience 0, slot loss : contrastive loss = 1 : 1.5, temperature 0.05, 7 positives, 5 negatives, threshold 0.5, `intent_slot_att=1`.
-
-### MixSNIPS
-
-Pre-training: 3 epochs, batch size 64, learning rate 5e-5, seed 25, slot-loss coefficient 2, temperature 0.1, 10 negatives.
-
-Fine-tuning: 10 epochs, batch size 16, learning rate 3e-5, seed 25, patience 100, slot loss : contrastive loss = 2 : 1, temperature 0.1, 5 positives, 10 negatives, threshold 0.5, `intent_slot_att=1`.
+Each script runs word-level pre-training, then prediction-aware fine-tuning. The hyperparameters are set in `scripts/train_mixatis.sh` and `scripts/train_mixsnips.sh`. New checkpoints go to `models/` and do not overwrite `checkpoints/`.
 
 ## Citation
 
